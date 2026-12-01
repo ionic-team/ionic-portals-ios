@@ -145,7 +145,6 @@ extension ParallelAsyncSequence {
 
         /// Advances the iterator and returns the next value, or `nil` if there are no more values
         mutating public func next() async -> T? {
-            // Only cancellation of the consuming task cancels the work; ending iteration early does not
             await withTaskCancellationHandler {
                 await results.next()
             } onCancel: { [workTask] in

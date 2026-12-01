@@ -1,10 +1,3 @@
-//
-//  IonicPortalsObjcTests.m
-//  IonicPortalsObjcTests
-//
-//  Created by Steven Sherry on 5/14/22.
-//
-
 #import <XCTest/XCTest.h>
 @import IonicPortals;
 

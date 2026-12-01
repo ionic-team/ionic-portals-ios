@@ -1,10 +1,3 @@
-//
-//  ParallelAsyncSequenceTests.swift
-//  
-//
-//  Created by Steven Sherry on 2/12/24.
-//
-
 @testable import IonicPortals
 import XCTest
 import Clocks
@@ -106,7 +99,6 @@ final class ParallelAsyncSequenceTests: XCTestCase {
         }
 
         let completed = await counter.value
-        // Breaking out of the loop must not cancel the work that is still in flight
         XCTAssertEqual(completed, 3)
     }
 }

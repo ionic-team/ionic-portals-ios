@@ -1,10 +1,3 @@
-//
-//  Publisher+TestSupport.swift
-//  IonicPortalsTests
-//
-//  Created by Steven Sherry on 5/17/22.
-//
-
 import Combine
 import XCTest
 

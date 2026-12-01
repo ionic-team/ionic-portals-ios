@@ -1,10 +1,3 @@
-//
-//  PortalsPubSub+SwiftConcurrency.swift
-//  IonicPortals
-//
-//  Created by Steven Sherry on 3/24/22.
-//
-
 import Foundation
 
 extension PortalsPubSub {

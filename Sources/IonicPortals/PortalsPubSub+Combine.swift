@@ -1,10 +1,3 @@
-//
-//  PortalsPubSub+Combine.swift
-//  IonicPortals
-//
-//  Created by Steven Sherry on 3/2/22.
-//
-
 import Foundation
 import Combine
 import Capacitor

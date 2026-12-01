@@ -19,7 +19,6 @@ extension Portal {
         #if DEBUG
         if let serverUrl = devConfiguration?.serverUrl {
             descriptor.serverURL = serverUrl.absoluteString
-            // This allows for not having any files on disk during dev
             if !FileManager.default.fileExists(atPath: descriptor.appLocation.path) {
                 descriptor.appLocation = Bundle.main.bundleURL
             }
@@ -38,13 +37,11 @@ extension Portal {
 
             descriptor = InstanceDescriptor(at: appDirectory, configuration: capConfigUrl)
         } else {
-            // Without a location Capacitor would load the host app's own web app
             let expectedPath = (bundle.resourceURL ?? bundle.bundleURL).appendingPathComponent(startDir, isDirectory: true)
             descriptor = InstanceDescriptor(at: expectedPath, configuration: nil)
         }
 
         #if DEBUG
-        // Capacitor only enables web debugging in debug builds while reading a config file, which a Capacitor app always has
         if descriptor.warnings.contains(.missingFile) {
             descriptor.isWebDebuggable = true
         }
