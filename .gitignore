@@ -10,9 +10,6 @@ build/
 .swiftpm
 Package.resolved
 
-# CocoaPods
-Pods/
-
 # Docs (Vercel)
 .vercel
 public/

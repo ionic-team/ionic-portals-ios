@@ -7,7 +7,6 @@
 </div>
 <br />
 <p align="center">
-  <img src="https://img.shields.io/cocoapods/v/IonicPortals?style=flat-square" />
   <img src="https://img.shields.io/badge/spm-Compatible-orange?style=flat-square" alt="SPM Compatible"/>
   <img src="https://img.shields.io/badge/platform-iOS%2016%2B-lightgrey?style=flat-square" alt="Supports iOS 16 and up" />
 </p>
