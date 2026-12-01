@@ -7,7 +7,7 @@ extension Portal {
         #if DEBUG
         let devConfiguration = devModeEnabled ? DevConfiguration(portalName: name) : nil
         let descriptor = devConfiguration?.capacitorConfigUrl.map {
-            InstanceDescriptor(at: Bundle.main.bundleURL, configuration: $0, cordovaConfiguration: nil)
+            InstanceDescriptor(at: Bundle.main.bundleURL, configuration: $0)
         } ?? appInstanceDescriptor(liveUpdateDirectory: liveUpdateDirectory)
         #else
         let descriptor = appInstanceDescriptor(liveUpdateDirectory: liveUpdateDirectory)
@@ -36,11 +36,11 @@ extension Portal {
                 .compactMap { $0?.appendingPathComponent("capacitor.config.json") }
                 .first { FileManager.default.fileExists(atPath: $0.path) }
 
-            descriptor = InstanceDescriptor(at: appDirectory, configuration: capConfigUrl, cordovaConfiguration: nil)
+            descriptor = InstanceDescriptor(at: appDirectory, configuration: capConfigUrl)
         } else {
             // Without a location Capacitor would load the host app's own web app
             let expectedPath = (bundle.resourceURL ?? bundle.bundleURL).appendingPathComponent(startDir, isDirectory: true)
-            descriptor = InstanceDescriptor(at: expectedPath, configuration: nil, cordovaConfiguration: nil)
+            descriptor = InstanceDescriptor(at: expectedPath, configuration: nil)
         }
 
         #if DEBUG
