@@ -1,10 +1,3 @@
-//
-//  PortalView.swift
-//  IonicPortals
-//
-//  Created by Dan Giralté on 1/24/22.
-//
-
 import SwiftUI
 import Capacitor
 
@@ -38,6 +31,5 @@ public struct PortalView: UIViewRepresentable {
         return view
     }
 
-    // Portal changes are not applied; see the type documentation
     public func updateUIView(_ uiView: PortalUIView, context: Context) {}
 }

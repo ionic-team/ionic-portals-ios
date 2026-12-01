@@ -1,10 +1,3 @@
-//
-//  PortalsPubSub.swift
-//  IonicPortals
-//
-//  Created by Steven Sherry on 5/12/22.
-//
-
 import Foundation
 import Combine
 import Capacitor
@@ -142,8 +135,6 @@ public struct SubscriptionResult {
         PortalsPubSub.publish(value, to: topic)
     }
     
-    // This is needed because NSDictionary, NSArray, NSString, NSDate do not coerce to their bridged types when their bridged types conform to JSValue, so we need to do so here.
-    // We could avoid doing this by making JSTypes.coerceToJSValue(_:formattingDates:) public in Capacitor.
     internal static func coerceToJsValue(_ value: Any) -> JSValue? {
         switch value {
         case let dict as NSDictionary:
